@@ -19,6 +19,9 @@ def main():
             f"Entry must be 1-{MAX_CHARS} non-whitespace characters, "
             f"got {len(ENTRY)}"
         )
+    # The brief requires a single line: no newline characters allowed.
+    if "\n" in ENTRY or "\r" in ENTRY:
+        raise ValueError("Entry must be a single line (no newline characters)")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if out_dir:
         out_path = Path(out_dir) / "entry.txt"
@@ -29,7 +32,7 @@ def main():
     # Read-back check: the written file must round-trip exactly.
     if out_path.read_text(encoding="utf-8") != ENTRY:
         raise ValueError("Read-back check failed: entry.txt does not match ENTRY")
-    print(f"Wrote {len(ENTRY)} characters to {out_path}")
+    print(f"Wrote entry ({len(ENTRY)} chars, single line) to {out_path}")
 
 
 if __name__ == "__main__":
